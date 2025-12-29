@@ -1,0 +1,7 @@
+# Minimal Requirements for Phishing Detector
+# Use this for just running the detector (no training)
+
+numpy>=1.20.0
+beautifulsoup4>=4.9.0
+flask>=2.0.0
+requests>=2.25.0

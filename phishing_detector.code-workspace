@@ -1,0 +1,90 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "python.defaultInterpreterPath": "${workspaceFolder}/venv/bin/python",
+        "python.terminal.activateEnvironment": true,
+        "python.analysis.typeCheckingMode": "basic",
+        "editor.formatOnSave": true,
+        "editor.rulers": [100],
+        "files.exclude": {
+            "**/__pycache__": true,
+            "**/*.pyc": true,
+            ".DS_Store": true
+        }
+    },
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": "Run Web Interface",
+                "type": "debugpy",
+                "request": "launch",
+                "program": "${workspaceFolder}/web_app.py",
+                "console": "integratedTerminal",
+                "args": ["--debug"]
+            },
+            {
+                "name": "Run CLI Interactive",
+                "type": "debugpy",
+                "request": "launch",
+                "program": "${workspaceFolder}/detector.py",
+                "console": "integratedTerminal",
+                "args": ["--interactive"]
+            },
+            {
+                "name": "Run Demo",
+                "type": "debugpy",
+                "request": "launch",
+                "program": "${workspaceFolder}/demo.py",
+                "console": "integratedTerminal"
+            },
+            {
+                "name": "Analyze URL",
+                "type": "debugpy",
+                "request": "launch",
+                "program": "${workspaceFolder}/detector.py",
+                "console": "integratedTerminal",
+                "args": ["--url", "${input:urlToAnalyze}"]
+            }
+        ],
+        "inputs": [
+            {
+                "id": "urlToAnalyze",
+                "type": "promptString",
+                "description": "Enter URL to analyze"
+            }
+        ]
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Setup Environment",
+                "type": "shell",
+                "command": "./setup.sh",
+                "problemMatcher": [],
+                "group": "build"
+            },
+            {
+                "label": "Start Web Server",
+                "type": "shell",
+                "command": "${workspaceFolder}/venv/bin/python",
+                "args": ["web_app.py"],
+                "problemMatcher": [],
+                "group": "test"
+            },
+            {
+                "label": "Run Demo",
+                "type": "shell",
+                "command": "${workspaceFolder}/venv/bin/python",
+                "args": ["demo.py"],
+                "problemMatcher": [],
+                "group": "test"
+            }
+        ]
+    }
+}
